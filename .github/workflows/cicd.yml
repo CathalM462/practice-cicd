@@ -1,4 +1,5 @@
-name: CI and CD Pipline
+
+name: CI and CD Pipeline
 
 on:
   push:
@@ -33,16 +34,17 @@ jobs:
           path: '.'
 
   deploy:
-    name: CD - Deploy to Github Pages
+    name: CD - Deploy to GitHub Pages
     needs: build
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
-  environment:
-    name: gitub-pages
-    url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-  steps:
-    - name: Deploy Website
-      id: deployment
-      uses: actions/deploy-pages@v4
+    steps:
+      - name: Deploy Website
+        id: deployment
+        uses: actions/deploy-pages@v4
+

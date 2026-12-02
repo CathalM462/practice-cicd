@@ -1,0 +1,48 @@
+name CI and CD Pipline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+premissions:
+  content: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: CI - Build Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: |
+          test -f index.htmml
+          echo "Website index.html found!"
+
+      - name: Upload Website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    name: CD - Deploy to Github Pages
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+  enviroment:
+    name: gitub-pages
+    url: ${{ steps.deployment.outputs.page_url }}
+
+  steps:
+    - name: Deploy Website
+      id: deployment
+      uses: actions/deploy-pages@v4

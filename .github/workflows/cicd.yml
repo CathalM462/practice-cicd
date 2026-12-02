@@ -1,4 +1,4 @@
-name CI and CD Pipline
+name: CI and CD Pipline
 
 on:
   push:
